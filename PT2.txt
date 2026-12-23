@@ -1,0 +1,1370 @@
+DAY 7
+Collection
+-----------
+>Collections are also similar to array.
+>Can store more than one element in a single variable name.
+>But they store different datatypes in different mode.
+>Most of the Collection objects are stored in java.util package.
+>Collection can shrink and grow dynamically.
+>It has some predefined methods to add,remove,search and sort elements.
+>Examples of Collection Objects:
+ArrayList,HashSet,HashMap,Stack,Queue,TreeMap,TreeSet,Vector
+
+-------------------------------------
+Class extends Class
+Class import interface
+Interface extends interface
+Interface import Class-Not possible
+
+1)ARRAY LIST
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc= new Scanner(System.in);
+		ArrayList lst=new ArrayList();
+		System.out.print("Enter No:");
+		int no=sc.nextInt();
+		for(int i=1;i<=no;i++)
+		{
+		    System.out.print("Enter Name"+i+":");
+		    lst.add(sc.next());
+		    
+		}
+		for(Object o:lst)
+		{
+		    System.out.println(o.toString());
+		}
+	   
+	}
+}
+//ArrayList support duplicate elements.
+
+OUTPUT:
+Enter No:2
+Enter Name1:Tanu
+Enter Name2:Shaniya
+Tanu
+Shaniya
+-----------------------
+2)HASHSET
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc= new Scanner(System.in);
+		HashSet lst=new HashSet();
+		System.out.print("Enter No:");
+		int no=sc.nextInt();
+		for(int i=1;i<=no;i++)
+		{
+		    System.out.print("Enter Name "+i+":");
+		    lst.add(sc.next());
+		    
+		}
+		for(Object o:lst)
+		{
+		    System.out.println(o.toString());
+		}
+	   
+	}
+}
+
+OUTPUT:
+Enter No:3
+Enter Name 1:tanu
+Enter Name 2:shaniya
+Enter Name 3:tanu
+tanu
+shaniya
+//HastSet doesnot allow duplicate elements,
+------------------------------
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc= new Scanner(System.in);
+		ArrayList<Integer> lst=new ArrayList();
+		System.out.print("Enter No:");
+		int no=sc.nextInt();
+		for(int i=1;i<=no;i++)
+		{
+		    System.out.print("Enter Elements "+i+":");
+		    lst.add(sc.nextInt());
+		    
+		}
+
+		for(Object o:lst)
+		{
+		    System.out.println(o.toString());
+		}
+	   
+	}
+}
+//After a name if you find <>-Its consider as a generic type.
+//within <>have to use either Wrapper class or user defined or predefined class
+//Should not use primitive types
+----------------------------------------
+//All predefined and user 
+----------------------------------------
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc= new Scanner(System.in);
+		ArrayList<Integer> lst=new ArrayList();
+		System.out.print("Enter No:");
+		int no=sc.nextInt();
+		for(int i=1;i<=no;i++)
+		{
+		    System.out.print("Enter Elements "+i+":");
+		    lst.add(sc.nextInt());
+		    
+		}
+		ArrayList<String> lst1=new ArrayList();
+		System.out.print("Enter No:");
+		sc.nextInt();
+		for(int i=1;i<=no;i++)
+		{
+		    System.out.print("Enter Elements "+i+":");
+		    lst1.add(sc.next());
+		}
+		List obj=new ArrayList();
+		obj.add(lst);
+		obj.add(lst1);
+		for(Object o:obj)
+		{
+		    System.out.println(o.toString());
+		}
+        }
+}
+OUTPUT:
+Enter No:3
+Enter Elements 1:1
+Enter Elements 2:2
+Enter Elements 3:3
+Enter No:3
+Enter Elements 1:4
+Enter Elements 2:5
+Enter Elements 3:6
+[1, 2, 3]
+[4, 5, 6]
+
+//To Store Multiple Datatype into ArrayList
+------------------------------------------------
+	   
+//Both ArrayList,HashSet has contains method
+//ArrayList has sort method
+//HashSet doesn't has sort method
+//Collection class has reverse ,shuffle method.
+
+------------------------------------------------
+	
+1)
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc= new Scanner(System.in);
+		System.out.print("Enter no:");
+		int no=sc.nextInt();
+sc.nextLine();
+ArrayList<String> lst1=new ArrayList<>();
+for(int i=1;i<=no;i++)
+{
+System.out.print("Enter Name "+ i + ": ");
+lst1.add( sc.nextLine());
+}
+System.out.println("Students List : " +lst1); // display list as Python list
+System.out.print("Enter name to remove : " );
+lst1.remove(sc.nextLine());
+System.out.println("List after removed students : " + lst1);
+Collections. sort(lst1);
+System.out.println("List after Sorted students : " + lst1);
+Collections. reverse(lst1);
+System.out.println("List after reversed students : " + lst1);
+System.out.println("Total students : " + lst1.size());
+System.out.print("Enter index to get Student: ");
+int idx=sc.nextInt();
+System.out.println("Searched Student : " + lst1.get(idx));
+	   
+	}
+}
+
+
+OUTPUT:
+Enter no:3
+Enter Name 1: TANU
+Enter Name 2: SHANIYA
+Enter Name 3: HARINI
+Students List : [TANU, SHANIYA, HARINI]
+Enter name to remove : HARINI
+List after removed students : [TANU, SHANIYA]
+List after Sorted students : [SHANIYA, TANU]
+List after reversed students : [TANU, SHANIYA]
+Total students : 2
+Enter index to get Student: 1
+Searched Student : SHANIYA
+
+
+2)import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc= new Scanner(System.in);
+		System.out.print("Enter no:");
+		int no=sc.nextInt();
+sc.nextLine();
+ArrayList<String> lst1=new ArrayList<>();
+for(int i=1;i<=no;i++)
+{
+System.out.print("Enter Name "+ i + ": ");
+lst1.add( sc.nextLine());
+}
+      System.out.println("Students List:"+lst1);
+      for(int i=1;i<=5;i++)
+        {
+          Collections.shuffle(lst1);
+          System.out.println("List after shuffle:"+lst1);
+        }
+	   
+	}
+}
+
+OUTPUT:
+Enter no:4
+Enter Name 1: ee
+Enter Name 2: ff
+Enter Name 3: ss
+Enter Name 4: aa
+Students List:[ee, ff, ss, aa]
+List after shuffle:[ss, ff, aa, ee]
+List after shuffle:[aa, ff, ss, ee]
+List after shuffle:[ss, ff, ee, aa]
+List after shuffle:[aa, ff, ee, ss]
+List after shuffle:[ee, ss, aa, ff]
+---------------------------------------
+Venn Diagram
+1.Common elements	2.Difference	   3.Intersection
+
+3)
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc= new Scanner(System.in);
+		String[] s={"AA","BB","CC","DD","EE"};
+		ArrayList<String> lst=new ArrayList<>(Arrays.asList(s));
+		Collections.sort(lst);
+		System.out.println("List after Sort:"+lst);
+		Collections.reverse(lst);
+		System.out.println("List after Reverse:"+lst);
+	}
+}
+
+OUTPUT:
+List after Sort:[AA, BB, CC, DD, EE]
+List after Reverse:[EE, DD, CC, BB, AA]
+
+
+4)
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc= new Scanner(System.in);
+		String[] s={"AA","BB","CC","DD","EE"};
+		ArrayList<String> lst=new ArrayList<>();
+		lst.add("AA");
+		lst.add("BB");
+		lst.add("CC");
+		lst.add("DD");
+		lst.add("EE");
+		String[] arr=new String[lst.size()];
+		lst.toArray(arr);//Converting ArrayList to Array
+		String[] s1={"AA","BB","CC","DD","EE"};
+		for(String a:arr)
+		System.out.println("Name:"+a);
+	}
+}
+OUTPUT:
+Name:AA
+Name:BB
+Name:CC
+Name:DD
+Name:EE
+
+5)
+import java.util.*;
+
+class Main
+{
+    public static void main(String args[])
+    {
+        Scanner sc = new Scanner(System.in);
+        HashMap<Integer, String> stu = new HashMap<>();
+        stu.put(4001, "ARULNEETHI");
+        stu.put(4002, "AGHIL SIVASAMY");
+        stu.put(4004, "ASHWIN");
+        stu.put(4005, "BAVATHARSHINI");
+        stu.put(4006, "BHARATHISHANMUGAM");
+
+        System.out.println("Student Details : " + stu);
+        System.out.println("Student Keys:"+stu.keySet());
+        System.out.println("Student Values:"+stu.values());
+        System.out.println("Contains reg No:"+stu.containsKey(4004));
+    }
+}
+OUTPUT:
+Student Details : {4001=ARULNEETHI, 4002=AGHIL SIVASAMY, 4004=ASHWIN, 4005=BAVATHARSHINI, 4006=BHARATHISHANMUGAM}
+Student Keys:[4001, 4002, 4004, 4005, 4006]
+Student Values:[ARULNEETHI, AGHIL SIVASAMY, ASHWIN, BAVATHARSHINI, BHARATHISHANMUGAM]
+Contains reg No:true
+--------------------------------
+Anagram
+
+eat -s1
+tea -s2
+----------------------
+List<String>-is used to store multiple strings in a single object name.
+Ex:store students names,product names,department names
+
+List<List<String>>-means a list has multiple lists(i.e.,list of list)
+-----------------------------------------------
+6)
+import java.util.*;
+
+class Main
+{
+    public static void main(String args[])
+    {
+        Scanner sc = new Scanner(System.in);
+        List<String> csbs=new ArrayList<>();
+        csbs.add("VIDHYA VARSINI A");
+        csbs.add("VIDUL S");
+        csbs.add("VISHNU KARTHIKEYAN G");
+        csbs.add("VISITHRA R");
+        csbs.add("RAHUL D L");
+         List<String> ece=new ArrayList<>();
+        ece.add("BAAVANA SREE K S");
+        ece.add("BALA CHITHRA V");
+        ece.add("DANUSHREE S");
+        ece.add("DHARANI N");
+        ece.add("DHARSHANA K G");
+        System.out.println("CSBS List:"+csbs);
+        System.out.println("ECE List:"+ece);
+        List<List<String>> dept =new ArrayList<>();
+        dept.add(csbs);
+        dept.add(ece);
+        System.out.println("All List:"+dept);
+    }
+}
+OUTPUT:
+CSBS List:[VIDHYA VARSINI A, VIDUL S, VISHNU KARTHIKEYAN G, VISITHRA R, RAHUL D L]
+ECE List:[BAAVANA SREE K S, BALA CHITHRA V, DANUSHREE S, DHARANI N, DHARSHANA K G]
+All List:[[VIDHYA VARSINI A, VIDUL S, VISHNU KARTHIKEYAN G, VISITHRA R, RAHUL D L], [BAAVANA SREE K S, BALA CHITHRA V, DANUSHREE S, DHARANI N, DHARSHANA K G]]
+-------------------------------------------------------------------------------
+LINKED LIST:
+
+What is linkedlist?
+>Type of Linear datatype
+>Stores objects called  Nodes
+>A node contains data and reference of Next node
+
+Points
+>Allow duplicates
+>Maintain insertion order
+>Allow null values
+>Adding and removing elements are efficient in particular position
+---------------------------------
+
+import java.util.*;
+
+class Main
+{
+    public static void main(String args[])
+    {
+        Scanner sc = new Scanner(System.in);
+        LinkedList<String> stu=new LinkedList<>();
+        stu.add("VIDHYA VARSINI A");
+        stu.add("VIDUL S");
+        stu.add("VISHNU KARTHIKEYAN G");
+        stu.add("VISITHRA R");
+        stu.add("RAHUL D L");
+       
+        System.out.println("All List:"+stu);
+    }
+}
+OUTPUT:
+
+All List:[VIDHYA VARSINI A, VIDUL S, VISHNU KARTHIKEYAN G, VISITHRA R, RAHUL D L]
+---------------------------
+LinkedListHashSet
+
+>Combines Hash Table and Doubly-Linked List
+>Stores unique elements as nodes in a hash table
+>Each node holds data along with references to the Previous and Next nodes
+
+Points:
+>Does not allow duplicates
+>Maintains insertion order
+>Allows only one null value
+>Provides fast (\(O(1)\)) adding, removing, and searching of elements.
+----------------------------------------------
+ArrayDeque-Collection class
+>ArrayDeque-Array Double ended Queue
+>It allows to add and remove at both ends
+>Front(Beginning)
+>Rear(End)
+
+We can use both Stack and Queue in ArrayDeque.
+>offer method to add elements
+>poll method to remove elements
+>peek method to get first element
+-----------------------------------------------
+LC1047
+
+public String removeDuplicates(String s)
+ { 
+ArrayDeque<Character> ad = new ArrayDeque<>(); 
+for (int i = 0; i < s.length(); i++)
+{ 
+char ch = s.charAt(i);
+if (!ad.isEmpty() && ad.peek() == ch)
+{
+ ad.pop();
+}
+else
+{ 
+ ad.push(ch);
+} 
+}
+StringBuilder res = new StringBuilder();
+while (!ad.isEmpty()) res.append(ad.removeLast());
+return res.toString();
+} 
+}
+----
+HW
+387,451
+--------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------
+DAY 8
+
+Streams
+>Streams introduced at java version 8.
+>Its used to process data from arrays and collections
+>helps to write code simple and readable
+>Its support filtering,sorting and transforming data
+>A Stream can be process only once
+>It doesn't modify original data.
+---------------------------------
+
+Example 1
+import java.util.Arrays;
+public class Main
+{
+	public static void main(String[] args) {
+	    int arr[]={10,20,30,40,50};
+	    Arrays.stream(arr).forEach(System.out::println);
+	}
+}
+//::-scope resolution operator. Always it used before method name.
+OUTPUT:
+10
+20
+30
+40
+50
+-------------------------------
+Example 2
+//Generate Numbers dynamically
+import java.util.Arrays;
+import java.util.stream.IntStream;
+public class Main
+{
+	public static void main(String[] args) {
+	    int arr[]=IntStream.range(1,10).toArray();
+            System.out.println(Arrays.toString(arr));
+	   	}
+}
+//::-scope resolution operator. Always it used before method name.
+
+OUTPUT:
+[1, 2, 3, 4, 5, 6, 7, 8, 9]
+---------------------------------
+Example 3
+import java.util.Arrays;
+import java.util.stream.IntStream;
+public class Main
+{
+	public static void main(String[] args) {
+	    int arr[]=IntStream.range(1,50).toArray();
+	    int res[]=Arrays.stream(arr).filter(n->n%2==0).toArray();
+            System.out.println(Arrays.toString(res));
+            //For Odd Numbers
+            // Arrays.stream(arr).filter(n->n%2!=0).forEach(System.out::println);
+	}
+}
+OUTPUT:
+[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48]
+
+----------------------------------
+Example
+import java.util.Arrays;
+import java.util.stream.IntStream;
+public class Main
+{
+	public static void main(String[] args) {
+	    System.out.println("Sum is:"+Arrays.stream(IntStream.range(1,10).toArray()).sum());
+	    System.out.println("Max is:"+Arrays.stream(IntStream.range(1,50).toArray()).max().getAsInt());
+}
+}
+OUPUT:
+Sum is:45
+Max is:49
+------------------------------------
+• filter(Predicate<T>):  
+	• distinct():  
+	• limit(long maxSize):  
+	• skip(long n): 
+	 
+• Mapping & Transforming.
+	• map(Function<T, R>):
+------------------------------------
+Example1
+import java.util.Arrays;
+import java.util.stream.IntStream;
+public class Main
+{
+	public static void main(String[] args) {
+	   int[] arr={2,3,4,5,6};
+	   Arrays.stream(arr).map(n->n*n).forEach(System.out::println);
+	}
+}
+//map used to transform each element into a new value
+OUTPUT:
+4
+9
+16
+25
+36
+---------------------------
+import java.util.Arrays;
+import java.util.stream.IntStream;
+public class Main
+{
+	public static void main(String[] args) {
+	   int arr[]=IntStream.range(1,40).toArray();
+
+	   Arrays.stream(arr).filter(n->n>30).forEach(e->System.out.print(e+" "));
+	}
+}
+OUTPUT:
+31 32 33 34 35 36 37 38 39
+--------------------------
+Java Modules
+
+
+1.J2SE-java to standard edition-Desktop Application
+  Core java
+2.j2ee-java to enterprise edition-Web Application
+  1.WCD-Web component development
+     1.servlet	2.jsp(java server page)
+  2.BCD-Business component development
+     1 EJB(Enterprise java bean)
+         Alternate 
+         Spring
+         1.spring core  2.Spring MVC  3.Spring Boot
+3.j2me-Java to Micro edition-Mobile Application
+-----------------------------------------------------
+
+OOPS
+Object Oriented programming Sytsem or Structure
+1.Class	2.Object 3.Encapsultaion  4.Abstraction  5.Polymorphism  6.Inheritance 7.Dynamic binding
+8.Message passing
+----------------------
+Class-user defined datatype
+Object-blue print of class.N number of objects can create.
+
+
+--------------------------------
+https://elevation.nexacademy.in/course/view.php?id=7&cmid=92
+
+In java String is immutable
+-------------------
+LC 933.1396
+--------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------
+DAY 9
+
+
+Object Instantialization
+>Java doesn't support pointer.
+>Instead of using reference.
+
+1)
+import java.util.*;
+class Emp{
+    
+}
+class Main
+{
+	public static void main(String[] args) {
+	    Emp e=new Emp();
+	    System.out.println(e);
+	    Emp e1=new Emp();
+	    System.out.println(e1);
+	}
+}
+OUTPUT:
+Emp@15db9742
+Emp@6d06d69c
+---------------
+
+Heap vs Stack(in note)
+>>JVM contains 2 memory :
+	1.Heap
+	2.Stack
+1)
+import java.util.*;
+class Emp{
+   int empno=1001;
+   String ename="XYZ";
+}
+class Main
+{
+	public static void main(String[] args) {
+	    Emp e=new Emp();
+	    System.out.println(e);
+	    System.out.println(e.empno);
+	    System.out.println(e.ename);
+	    System.out.println(e);
+	    System.out.println(new Emp().empno);
+	    System.out.println(new Emp().ename);
+	    System.out.println(new Emp());
+	    System.out.println(new Emp());
+	}
+}
+OUTPUT:
+Emp@1dbd16a6
+1001
+XYZ
+Emp@1dbd16a6
+1001
+XYZ
+Emp@7ad041f3
+Emp@251a69d7
+
+2)
+import java.util.*;
+class Emp{
+   int empno;//instance variable
+   String ename;//instance variable
+   public Emp()//default constructor
+   {
+       System.out.println("From default constructor");
+   }
+   public Emp(int empno,String ename)
+   {
+       this.empno=empno;
+       this.ename=ename;
+   }
+   void display()//default Method
+       {
+           System.out.println(empno);
+           System.out.println(ename);
+       }
+}
+class Main
+{
+	public static void main(String[] args) {
+	    Emp e=new Emp();
+	    e=new Emp();
+	    e=new Emp(1001,"Shaniya");
+	    e.display();
+	}
+}
+OUTPUT:
+From default constructor
+From default constructor
+1001
+Shaniya
+-------------------------
+In C lang- auto,static,extern,register
+>storage classes based on memory.
+>can use to any datatype
+------------------------- 
+static
+>java supports only static
+>we can use static before a variable,a method,a class and before a block.
+>static allow to retain a value or method throughout the program.
+>A static method can use only a static variable
+----------------------------------
+import java.util.*;
+
+class Main
+{
+    static int i=100;
+    static void meth()//user static method
+    {
+        System.out.println("i is :"+i);
+    }
+    static
+    {
+        System.out.println("Static block");
+    }
+	public static void main(String [] args)//predefined static method
+	{
+	    meth();
+	}
+}
+OUTPUT:
+Static block
+i is :100
+------------------------------------------
+Types of Constructor:
+1.default    2.parameterized    3.private constructor   4.copy constructor
+5.Constructor chaining
+
+Constructor chaining
+this method used to pass value to current class constructor
+
+(X)
+import java.util.*;
+
+
+class ATM{
+    static int p;
+    public ATM(){ 
+        System.out.print("Welcome.... "); 
+    }
+    public ATM(int p){ 
+        this.p=p; 
+    }
+    public ATM(int Amt,char T){
+        if(T=='W'){
+            if(p>Amt){
+            this.p=this.p-Amt;
+            System.out.println("You have Withdrawn : " + Amt + " Rs/-");
+            }
+            else{
+                System.out.println("Insufficient Balance");
+            }
+        }
+        else if(T=='D'){
+            this.p=this.p+Amt;
+            System.out.println("You have Deposited: " + Amt + " Rs/-");
+        }
+    }
+    public ATM(char T){
+        
+        System.out.println("Balance Amount is : " + this.p);
+    }
+}
+
+
+class AtmConstructor{
+    static ATM d;
+    static int n,P=0;
+
+
+    static void options(){
+        System.out.println("\n\t Select One Option : \n\t 1. Deposit \n\t 2. Withdraw  \n\t 3. Balance \n\t 4. Quit");
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+
+
+        if(n==1){
+            System.out.print("\nEnter Amount to Deposit  :  ");
+            P=sc.nextInt();
+            d=new ATM(P,'D');
+            options();
+        }
+        else if(n==2){
+            System.out.print("\nEnter Amount to Withdraw : ");
+            P=sc.nextInt();
+            d=new ATM(P,'W');
+            options();
+        }
+
+
+        else if(n==3){
+            d=new ATM('B');
+            options();
+        }
+
+
+        else if(n==4){
+            System.exit(0);
+        }
+    }
+
+
+    public static void main(String args[]){   // Step 1
+        ATM d;
+        Scanner sc=new Scanner(System.in);
+
+
+        d=new ATM();
+
+
+        System.out.print("\nEnter Principle Amount  : ");
+        P=sc.nextInt();
+        d=new ATM(P);
+
+
+        options();
+    }
+}
+OUTPUT:
+Welcome.... 
+Enter Principle Amount  : 2000
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+2
+
+Enter Amount to Withdraw : 2500
+Insufficient Balance
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+1
+
+Enter Amount to Deposit  :  40000
+You have Deposited: 40000 Rs/-
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+3
+Balance Amount is : 42000
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+4
+-------------------------------------------------------------------------------------
+Copy Constructor:
+
+>If you pass a constructor as a parameter to a method ,its called copy constructor.
+
+import java.util.*;
+class Emp{
+   String ename;
+   int sal;
+   public Emp(String ename,int sal)
+   {
+       this.ename=ename;
+       this.sal=sal;
+   }
+   public Emp(Emp obj)
+   {
+       ename="Ms."+obj.ename;
+       sal=obj.sal+5000;
+   }
+   void showData()
+       {
+           System.out.println("Emp Name:"+ename);
+           System.out.println("Salary:"+sal);
+       }
+}
+class Main
+{
+	public static void main(String[] args) {
+	    Emp e1=new Emp("Shaniya",150000);
+	    e1.showData();
+	    Emp e2=new Emp(e1);
+	    e2.showData();
+}
+}
+OUTPUT:
+Emp Name:Shaniya
+Salary:150000
+Emp Name:Ms.Shaniya
+Salary:155000
+-----------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------
+DAY 10
+
+Types of classes in java
+------------------------
+1.Concrete class-Normal standard class
+2.Abstract calss
+3.Final class
+4.Singleton class
+5.Anonymous class
+6.Nested class
+7.Private class
+8.Static class
+------------------------------
+//Abstract class 
+import java.util.*;
+abstract class Emp{
+    void display()
+    {
+        System.out.println("From method");
+    }
+}
+class Manager extends Emp{
+    
+}
+class Main
+{
+	public static void main(String[] args) {
+	    Manager e= new Manager();
+	    e.display();
+	}
+}
+--------------------------------------
+//Final class
+import java.util.*;
+final class Emp{
+    void display()
+    {
+        System.out.println("From method");
+    }
+}
+class Manager {
+    
+}
+class Main
+{
+	public static void main(String[] args) {
+	    Emp e= new Emp();
+	    e.display();
+	}
+}
+---------------------------------------
+//Singleton class
+import java.util.*;
+class Emp{
+    private static Emp e= new Emp();//creating reference 
+    public static Emp getReference()//Emp is a return type-it can return a object
+    {
+        return e;
+    }
+    protected static void method()
+    {
+        System.out.println("Method for singleton");
+    }
+}
+public class Main {
+        public static void main(String[] args)
+        {
+            Emp e= Emp.getReference();
+            e.method();
+        }
+}
+-----------------------------------------
+//Anonymous class
+
+import java.util.*;
+class Emp{
+    void method()
+    {
+        System.out.println("From Anonymous class");
+    }
+}
+public class Main {
+        public static void main(String[] args)
+        {
+           new Emp().method();//No need to create reference variable
+           //but can use only once
+        }
+}
+-------------------------------------------
+//Nested class
+import java.util.*;
+class Dept{//Nested class-Dept Outer class
+    private class Stu{//inner class
+      public void print()
+      {
+          System.out.println("Student details");
+      }
+    } 
+  void display_stu()
+  {
+      Stu s= new Stu();
+      s.print();
+  }
+}
+public class Main {
+        public static void main(String[] args)
+        {
+           Dept d= new Dept();
+           d.display_stu();
+        }
+}
+----------------------------------------------------------
+//Always a static class should be outer class
+
+import java.util.*;
+class Dept
+{
+    private static String msg = "Static msg";
+    private String msg1 = "Non Static and Static msg";
+
+    public static class Manager//static inner class
+    {
+        public void printMessage()
+        {
+            System.out.println(msg + " from Manager ");
+            System.out.println(msg1 + " from Manager ");//Error,because non static variable
+        }
+    }
+    public class Emp//concrete inner class
+    {
+        public void display()
+        {
+            System.out.println(msg + " from Emp ");
+            System.out.println(msg1 + " from Emp " );
+        }
+    }
+}
+class Main
+{
+    public static void main(String args[])
+        {
+        Dept.Manager m = new Dept.Manager();
+        m.printMessage();
+
+        Dept d = new Dept();
+        Dept.Emp e = d.new Emp();
+        e.display();
+    }
+}
+-------------------------------------------------------------------------------------------
+1) Nested static class doesn’t need reference of Outer class,
+ but Non-static nested class or Inner class requires Outer class reference.
+
+2) Non-static nested class can access both static and non-static members of Outer class. 
+A static class cannot access non-static members of the Outer class. 
+It can access only static members of Outer class.
+-------------------------------------------------------------------------------------------
+LTS-Java 25 has 229 packages and 4700+classes
+
+Packages
+1.Predefined
+    Mostly used packages :lang(default),util,io,net,awt,applet(out dated)
+    
+2.User defined
+    
+
+> A packages contains sub package,class,subclass,method,constructor,variable declaration,
+ interface,Enum,constant values.
+> In java packages are refer a folder.
+
+java.util.Scanner;
+package.subpackage.class;
+-----------------------------------------
+//User defined package
+package zoho;
+public class Tech{
+    public void display()
+    {
+        System.out.println("Java lang");
+        System.out.println("Python lang");
+    }
+}
+------------------------------------------
+import zoho.Tech;
+class Main{
+    public static void main (String[] args) {
+        Tech t=new Tech();
+        t.display();
+        
+    }
+}
+//save this file out f zoho folder named Main.java
+---------------------------------------------
+Access specifiers:
+1.private	2.public	3.protected	4.default
+
+
+Access Location	                 default	private	 protected	public
+same class	                     yes	yes	 yes		yes
+same package subclass	             yes	no	 yes		yes
+same package non-subclass	     yes	no	 yes		yes
+different package subclass	      no	no	 yes		yes
+different package non-subclass	      no	no	 no		yes
+---------------------------------------------------------------------------------
+
+PACKAGE
+package pack1;
+public class D
+{
+int def2=100;
+private int pri2=100;
+protected int pro2=100;
+public int pub2=100;
+}
+
+
+MAIN PROGRAM
+import pack1.D;
+class A{
+    int def1=100;
+    private int pri1=100;
+    protected int pro1=100;
+    public int pub1=100;
+    void displayA()
+    {
+        System.out.println("Default:"+def1);
+        System.out.println("Private:"+pri1);
+        System.out.println("Protected:"+pro1);
+        System.out.println("Public:"+pub1);
+    }
+}
+class B extends A{
+    void displayB()
+    {
+        System.out.println("Default:"+def1);
+        //System.out.println("Private:"+pri1);
+        System.out.println("Protected:"+pro1);
+        System.out.println("Public:"+pub1);
+    }
+}
+class C{
+    void displayC()
+    {
+        A obja=new A();
+         System.out.println("Default:"+obja.def1);
+        //System.out.println("Private:"+obja.pri1);
+        System.out.println("Protected:"+obja.pro1);
+        System.out.println("Public:"+obja.pub1);
+    }
+}
+class E extends D
+{
+       void displayE()
+       {       
+        //System.out.println("Default:"+def2);
+        //System.out.println("Private:"+pri2);
+        System.out.println("Protected:"+pro2);
+        System.out.println("Public:"+pub2);
+        }
+}
+
+class Main{
+    public static void main (String[] args){
+        System.out.println("------class A------");
+        A a=new A();
+        a.displayA();
+        System.out.println("------class B------");
+        B b=new B();
+        b.displayB();
+        System.out.println("------class C------");
+        C c=new C();
+        c.displayC();
+        System.out.println("------class E------");
+        E e=new E();
+        e.displayE();
+    }
+}
+OUTPUT:
+------class A------
+Default:100
+Private:100
+Protected:100
+Public:100
+------class B------
+Default:100
+Protected:100
+Public:100
+------class C------
+Default:100
+Protected:100
+Public:100
+------class E------
+Protected:100
+Public:100
+--------------------------------------------
+Getter/Setter method
+>Getter method used to read a private variable value
+>Setter method used to update/display a variable value
+>We use getter/setter to achieve encapsulation
+-----------------------------
+>Encapsulation
+Encapsulation is a mechanism of wrapping the data(variables) and methods.
+>Abstraction
+Abstraction is getting essential data/information.
+
+->Without encapsulate can't abstract.
+->Without abstraction there is no use of encapsulation.
+->Both are binding each other.
+
+Abstraction in two ways:
+1.abstract classes and interfaces
+---------------------
+class Student
+{
+   private String name;
+   private int age;
+    public String getName() {
+      return name;
+    }
+    public void setName(String name) {
+      this.name = name;
+    }
+    public int getAge() {
+       return age;
+    }
+    public void setAge(int age) {
+       this.age = age;
+    }
+}
+class Main
+{
+public static void main(String args[])
+{
+  Student s=new Student();
+  s.setName("Rohit");
+  s.setAge(19);
+  System.out.println("Name is:"+s.getName());
+  System.out.println("Age is:"+s.getAge());
+
+}
+}
+OUTPUT:
+Name is:Rohit
+Age is :19
+-----------------------
+LC380
+LC381
+------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------
+DAY11
+
+import java.util.Scanner;
+
+class Parcel {
+    String id, name, type;
+    double weight;
+
+    // Parameterized constructor
+    Parcel(String id, String name, double weight, String type) {
+        this.id = id;
+        this.name = name;
+        this.weight = weight;
+        this.type = type;
+    }
+
+    // Calculate cost
+    double calculateCost() {
+        if (type.equals("EXPRESS")) {
+            return weight * 120;
+        } else {
+            return weight * 60;
+        }
+    }
+
+    void display() {
+        System.out.printf("%s | %s | %s | %.2f%n",
+            id, name, type, calculateCost());
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        if (n == 0) {
+            System.out.println("NONE");
+            return;
+        }
+
+        for (int i = 0; i < n; i++) {
+            String id = sc.next();
+            String name = sc.next();
+
+            double weight = 1.0;
+            String type = "STANDARD";
+
+            if (sc.hasNextDouble()) {
+                weight = sc.nextDouble();
+                type = sc.next();
+            }
+
+            Parcel p = new Parcel(id, name, weight, type);
+            p.display();
+        }
+
+        sc.close();
+    }
+}
+
+
+OUTPUT :
+
+INPUT :
+3
+QS101 Arjun
+QS102 Meera 2.5 EXPRESS
+QS103 Karthik 3.0 STANDARD
+
+OUTPUT
+QS101 | Arjun | STANDARD | 60
+QS102 | Meera | EXPRESS | 300.00
+QS103 | Karthik | STANDARD | 180.00
+
+IF INPUT 0 THEN OUTPUT NONE
+
+------------------------------------------
+Inheritance 
+>creating a new class from an existing class
+>A existing class may call parent class| base class | super class
+>A new class is called sub class | child class |derived class
+
+Adv Inheritance 
+sub class also can use base class properties and methods.
+------------------------------------------
+Types of inheritance
+1.single 2.multilevel 3.multiple(java doesnot support) 4.hierarchical 5.hybrid 6.Multipath
+-------------------------
+// Single Inheritance
+class Emp
+{
+public void displayEmp()
+{
+System.out.println("From Emp");
+}
+}
+class Manager extends Emp
+{
+public void displayMan()
+{
+System.out.println("From Manager");
+}
+}
+class Main
+{
+public static void main(String args[])
+{
+Manager m=new Manager();
+m.displayEmp();
+m.displayMan();
+}
+}
+
+
+
+
+
+
+
+
+
